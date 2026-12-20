@@ -2,7 +2,7 @@
 
 **TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı**  
 **Proje Yürütücüsü:** Muhammet Kadir Göçer — Mersin Üniversitesi, Bilgisayar Mühendisliği  
-**Danışman:** Dr. Öğr. Üyesi Furkan GÖZÜKARA
+
 
 ---
 
