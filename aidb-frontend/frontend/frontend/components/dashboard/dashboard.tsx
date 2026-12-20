@@ -1,0 +1,781 @@
+'use client'
+
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
+import { useRouter } from 'next/navigation'
+import Image from 'next/image'
+import { Sidebar } from './sidebar'
+import { ChatInput } from './chat-input'
+import { ChatMessageBubble } from './chat-message'
+import { AnalyticsPanel } from './analytics-panel'
+import { AdminPanel } from './admin-panel' 
+import { DevPanel } from './dev-panel'
+import { StoragePanel } from './storage-panel'
+import { ResultCard } from './result-card'
+import type { ChatMessage, QueryHistoryItem, MetricsData } from '@/lib/types'
+import { useToast } from '@/components/ui/use-toast'
+import { TrendingUp, Users, PackageSearch, Table2, Link2, Lock, ShieldCheck, Sparkles, Database } from 'lucide-react'
+import type { DynamicSuggestion, DatabaseMetadata } from './database-modal'
+import { ConnectionSwitcher } from './connection-switcher'
+import { useI18n } from '@/lib/i18n-context'
+import { cn } from '@/lib/utils'
+import { getApiEndpoint } from '@/lib/config'
+import {
+  HOSPITAL_ROLES,
+  DEPARTMENT_DBS,
+  QUICK_PROMPTS_BY_DB,
+  type HospitalRole,
+  type DepartmentDbId,
+} from '@/lib/hospital-rbac'
+
+export function Dashboard() {
+  const router = useRouter()
+  const { toast } = useToast()
+  const { t, language } = useI18n()
+  const [isMounted, setIsMounted] = useState(false)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+
+  const eventSourceRef = useRef<EventSource | null>(null);
+  const activeRequestIdRef = useRef<string | null>(null);
+
+  const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [queryHistory, setQueryHistory] = useState<QueryHistoryItem[]>([])
+  const [selectedQuery, setSelectedQuery] = useState<string>('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [mode, setMode] = useState<'quick' | 'smart'>('smart');
+  
+  // Aktif seçili veritabanı state'i (varsayılan çoklu-şemalı hastane PostgreSQL: aidb_clinical)
+  const [activeDatabase, setActiveDatabase] = useState<{id: number | null, dbName: string, dbType?: string, connectionUrl?: string} | null>({
+    id: null,
+    dbName: 'aidb_clinical',
+    dbType: 'postgresql',
+  });
+  const [dynamicSuggestions, setDynamicSuggestions] = useState<DynamicSuggestion[]>([]);
+  const [profileRefreshKey, setProfileRefreshKey] = useState(0);
+
+  // AIDB-H Rol Tabanlı Erişim (6 Hastane Rolü) & Departman Bağlam Değiştirici
+  const [hospitalRole, setHospitalRole] = useState<HospitalRole>('doctor');
+  const [targetDb, setTargetDb] = useState<DepartmentDbId>('auto');
+  const activeRoleDef = HOSPITAL_ROLES[hospitalRole];
+
+  const handleHospitalRoleChange = useCallback((nextRole: HospitalRole) => {
+    setHospitalRole(nextRole);
+    try {
+      localStorage.setItem('aidb_hospital_role', nextRole);
+    } catch {}
+    const nextDef = HOSPITAL_ROLES[nextRole];
+    setTargetDb((prev) => {
+      if (prev !== 'auto' && !nextDef.allowedDbs.includes(prev)) {
+        return 'auto';
+      }
+      return prev;
+    });
+    toast({
+      title: language === 'tr' ? `Aktif Rol: ${nextDef.labelTr}` : `Active Role: ${nextDef.labelEn}`,
+      description: language === 'tr' ? `KVKK Politikası: ${nextDef.kvkkPolicyTr}` : `Privacy Policy: ${nextDef.kvkkPolicyEn}`,
+    });
+  }, [language, toast]);
+
+  const activeContextLabel = useMemo(() => {
+    if (targetDb === 'auto') {
+      const schemaList = activeRoleDef.allowedDbs.map((s) => s.toUpperCase()).join(' + ')
+      return language === 'tr'
+        ? `TÜM YETKİLİ SİSTEMLER (${schemaList})`
+        : `ALL AUTHORIZED SYSTEMS (${schemaList})`
+    }
+    const dept = DEPARTMENT_DBS.find((d) => d.id === targetDb)
+    return dept ? (language === 'tr' ? dept.labelTr : dept.labelEn) : 'aidb_clinical'
+  }, [targetDb, activeRoleDef, language])
+
+  const activeQuickPrompts = useMemo(() => {
+    if (targetDb !== 'auto') {
+      return QUICK_PROMPTS_BY_DB[targetDb] || [];
+    }
+    // 'auto' seçiliyken yalnızca aktif rolün yetkili olduğu veritabanlarından akıllı soru önerileri derle
+    const items = [];
+    for (const dbId of activeRoleDef.allowedDbs) {
+      const dbPrompts = QUICK_PROMPTS_BY_DB[dbId];
+      if (dbPrompts && dbPrompts.length > 0) {
+        items.push(dbPrompts[0]);
+      }
+      if (items.length >= 3) break;
+    }
+    if (items.length < 3) {
+      const firstDb = activeRoleDef.allowedDbs[0];
+      const extra = (QUICK_PROMPTS_BY_DB[firstDb] || []).slice(1);
+      for (const p of extra) {
+        if (items.length >= 3) break;
+        items.push(p);
+      }
+    }
+    return items;
+  }, [targetDb, activeRoleDef]);
+
+  const [pendingApproval, setPendingApproval] = useState<{sql: string, id: string, data?: any[], answer?: string} | null>(null);
+  const [isAnalyticsOpen, setIsAnalyticsOpen] = useState(false)
+  const [isAdminOpen, setIsAdminOpen] = useState(false) 
+  const [isDevOpen, setIsDevOpen] = useState(false) 
+  const [isStorageOpen, setIsStorageOpen] = useState(false)
+
+  const [metrics, setMetrics] = useState<{ dbConnected: boolean }>({
+    dbConnected: false,
+  })
+  const [analytics, setAnalytics] = useState({
+    totalRowsScanned: 0,
+    totalQueryTime: 0,
+    queryCount: 0
+  })
+  
+  const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  const scrollToBottom = useCallback(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [])
+
+  useEffect(() => { scrollToBottom() }, [messages, scrollToBottom])
+
+  const loadHistory = useCallback(async () => {
+    const token = localStorage.getItem('token')
+    if (!token) return
+    try {
+      const response = await fetch(`${getApiEndpoint()}/api/v1/history`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setQueryHistory(data);
+      } else if (response.status === 401) {
+        router.push('/login')
+      }
+    } catch (err) {
+      console.warn("[AIDB] Geçmiş yükleme hatası (Backend henüz hazır olmayabilir):", err);
+    }
+  }, [router]);
+
+  useEffect(() => {
+    setIsMounted(true)
+    const token = localStorage.getItem('token')
+    if (!token) {
+      router.push('/login')
+    } else {
+      setIsAuthenticated(true)
+      loadHistory()
+      
+      // Aktif hastane rolünü geri yükle
+      const storedRole = localStorage.getItem('aidb_hospital_role') as HospitalRole | null;
+      if (storedRole && HOSPITAL_ROLES[storedRole]) {
+        setHospitalRole(storedRole);
+      }
+
+      // Eski oturumlardan kalıcı localStorage'da kalmış olabilecek hayalet DB bilgisini temizle
+      localStorage.removeItem('aidb_active_db');
+      localStorage.removeItem('aidb_active_db_name');
+      localStorage.removeItem('aidb_active_db_url');
+
+      // Sadece mevcut oturum içi yenilemelerde (F5) aktif veritabanı durumunu geri yükle
+      const storedDbId = sessionStorage.getItem('aidb_active_db');
+      const storedDbName = sessionStorage.getItem('aidb_active_db_name');
+      const storedDbType = sessionStorage.getItem('aidb_active_db_type');
+      const storedConnUrl = sessionStorage.getItem('aidb_active_db_url');
+      const storedSuggestions = sessionStorage.getItem('aidb_active_db_suggestions');
+      if (storedDbName) {
+        setActiveDatabase({ 
+          id: storedDbId ? parseInt(storedDbId) : null, 
+          dbName: storedDbName,
+          dbType: storedDbType || undefined,
+          connectionUrl: storedConnUrl || undefined
+        });
+        setMetrics(prev => ({ ...prev, dbConnected: true }));
+        if (storedSuggestions) {
+          try { setDynamicSuggestions(JSON.parse(storedSuggestions)); } catch {}
+        }
+      } else {
+        setMetrics(prev => ({ ...prev, dbConnected: true }));
+      }
+    }
+  }, [router, loadHistory])
+
+  const handleConfirmAction = async (action: 'confirm' | 'reject' | 'hold') => {
+    if (!pendingApproval) return;
+
+    if (action === 'hold') {
+      toast({
+        title: "İşlem Bekletiliyor",
+        description: "Bu işlemi daha sonra 'Veri & Değişim Analizi' sekmesinden veya Geçmiş menüsünden onaylayabilirsiniz.",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    const token = localStorage.getItem('token');
+    
+    try {
+      const endpoint = action === 'confirm' ? '/api/v1/query/confirm' : '/api/v1/query/reject';
+      const bodyPayload: any = { requestId: pendingApproval.id };
+      
+      if (action === 'confirm') {
+          bodyPayload.editedSql = pendingApproval.sql;
+      }
+
+      const response = await fetch(`${getApiEndpoint()}${endpoint}`, {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(bodyPayload),
+      });
+
+      if (!response.ok) {
+        throw new Error(`İşlem başarısız oldu: ${response.status}`);
+      }
+
+      const responseData = await response.json();
+      
+      toast({
+        title: action === 'confirm' ? "İşlem Onaylandı" : "İşlem İptal Edildi",
+        description: responseData.message || "Talebiniz başarıyla alındı.",
+        className: "bg-emerald-500 border-emerald-600 text-white",
+      });
+
+      setPendingApproval(null);
+    } catch (error) {
+      console.error('İşlem hatası:', error);
+      toast({
+        title: "Hata",
+        description: "İşlem sırasında bir sorun oluştu.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleStop = useCallback(() => {
+    const reqIdToCancel = activeRequestIdRef.current;
+    activeRequestIdRef.current = null;
+
+    if (eventSourceRef.current) {
+      eventSourceRef.current.close();
+      eventSourceRef.current = null;
+    }
+
+    if (reqIdToCancel) {
+      const token = localStorage.getItem('token');
+      if (token) {
+        fetch(`${getApiEndpoint()}/api/v1/query/cancel/${reqIdToCancel}`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        }).catch(err => console.error("[AIDB] İptal isteği hatası:", err));
+      }
+    }
+
+    setIsLoading(false);
+    const cancelText = language === 'tr'
+      ? ' Sorgu kullanıcı tarafından iptal edildi.'
+      : ' Query was cancelled by user.';
+    setMessages(prev => [
+      ...prev.filter(m => !m.isLoading),
+      {
+        id: 'cancelled-' + Date.now(),
+        role: 'assistant',
+        content: cancelText,
+        timestamp: new Date(),
+        isLoading: false,
+      }
+    ]);
+    toast({
+      title: language === 'tr' ? "İşlem Durduruldu" : "Operation Stopped",
+      description: language === 'tr' ? "Sorgu isteği kullanıcı tarafından iptal edildi." : "Query request cancelled by user.",
+    });
+  }, [language, toast]);
+
+  const latestMessageWithData = useMemo(() => {
+    const msgs = [...messages].reverse();
+    return msgs.find(m => m.sql);
+  }, [messages]);
+
+  const handleSubmit = async (message: string) => {
+    if (!message.trim()) return
+    const token = localStorage.getItem('token')
+    if (!token) { router.push('/login'); return; }
+
+    let currentDbId = activeDatabase?.id;
+    let currentDbName = activeDatabase?.dbName;
+    
+    if (!currentDbId) {
+       const storedDb = sessionStorage.getItem('aidb_active_db');
+       const storedDbName = sessionStorage.getItem('aidb_active_db_name');
+       if (storedDb) {
+           currentDbId = parseInt(storedDb);
+           currentDbName = storedDbName || "UnknownDB";
+       }
+    }
+
+    // ✨ Veritabanı seçili mi kontrolü ✨
+    const hasDatabaseContext = activeDatabase !== null || !!currentDbId;
+    
+    if (!hasDatabaseContext && !message.startsWith('[SYSTEM_')) {
+        toast({
+            title: language === 'tr' ? "Veritabanı Seçilmedi" : "No Database Selected",
+            description: language === 'tr' ? "Lütfen önce bir veritabanı seçin." : "Please select a database first.",
+            variant: "destructive",
+        });
+        return;
+    }
+
+    const requestId = crypto.randomUUID();
+    activeRequestIdRef.current = requestId;
+    const startTime = performance.now();
+
+    const userMessage: ChatMessage = { id: requestId, role: 'user', content: message, timestamp: new Date() }
+    const loadingId = "loading-" + requestId;
+    const loadingMessage: ChatMessage = { id: loadingId, role: 'assistant', content: '', timestamp: new Date(), isLoading: true }
+
+    setMessages(prev => [...prev, userMessage, loadingMessage])
+    setIsLoading(true)
+
+    const eventSource = new EventSource(`${getApiEndpoint()}/api/sse/subscribe/${requestId}`);
+    eventSourceRef.current = eventSource;
+
+    eventSource.addEventListener("query_result", (event: any) => {
+      const resultData = JSON.parse(event.data);
+      const endTime = performance.now();
+      
+      if (resultData.status === "AWAITING_APPROVAL") {
+        const previewMessage: ChatMessage = {
+          id: crypto.randomUUID(),
+          role: 'assistant',
+          content: resultData.answer || "Simülasyon hazır.",
+          sql: resultData.generatedSql,
+          data: resultData.resultData || [],
+          executionTime: resultData.executionTime || Math.round(endTime - startTime),
+          rowCount: resultData.resultData?.length || 0,
+          timestamp: new Date(),
+          isLoading: false,
+          isAwaitingApproval: true
+        };
+
+        setMessages(prev => [...prev.filter(m => m.id !== loadingId), previewMessage]);
+
+        setPendingApproval({ 
+          sql: resultData.generatedSql, 
+          id: requestId, 
+          answer: t.dashboard.confirmDesc || "Lütfen yukarıdaki simülasyon sonucunu inceleyin ve onaylayın."
+        });
+        
+        activeRequestIdRef.current = null;
+        setIsLoading(false);
+        return;
+      }
+
+      if (resultData.type === "EXECUTE_CONFIRMED") {
+        const successBubble: ChatMessage = {
+          id: crypto.randomUUID(),
+          role: 'assistant',
+          content: resultData.answer || "İşlem başarıyla tamamlandı.",
+          sql: resultData.generatedSql,
+          data: resultData.resultData || [],
+          executionTime: resultData.executionTime || Math.round(endTime - startTime),
+          rowCount: resultData.resultData?.length || 0,
+          timestamp: new Date(),
+          isLoading: false
+        };
+        setMessages(prev => [...prev.filter(m => m.id !== loadingId), successBubble]);
+        activeRequestIdRef.current = null;
+        setIsLoading(false);
+        setPendingApproval(null);
+        loadHistory(); 
+        eventSource.close();
+        return;
+      }
+
+      const measuredTotalTime = Math.round(endTime - startTime);
+      const sqlExecTime = typeof resultData.executionTime === 'number' ? resultData.executionTime : undefined;
+      const resolvedTotalTime =
+        typeof resultData.totalTime === 'number' && resultData.totalTime > 0
+          ? resultData.totalTime
+          : measuredTotalTime;
+
+      const assistantMessage: ChatMessage = {
+        id: crypto.randomUUID(),
+        role: 'assistant',
+        content: resultData.errorMessage || resultData.answer || "İşlem tamamlandı.",
+        sql: resultData.generatedSql,
+        data: resultData.resultData || [],
+        chart: resultData.chart,
+        showChart: false,
+        executionTime: sqlExecTime,
+        totalTime: resolvedTotalTime,
+        cacheHit: Boolean(resultData.cacheHit),
+        rowCount: resultData.resultData?.length || 0,
+        timestamp: new Date(),
+        isLoading: false,
+        medicalTerms: resultData.medicalTerms,
+        kvkkMaskedColumns: resultData.kvkkMaskedColumns,
+        optimizationReport: resultData.optimizationReport,
+      };
+
+      setMessages(prev => [...prev.filter(m => m.id !== loadingId), assistantMessage]);
+      setIsLoading(false);
+      loadHistory();
+
+      setMetrics(prev => ({
+        ...prev,
+        dbConnected: true,
+      }));
+
+      setAnalytics(prev => ({
+        totalRowsScanned: prev.totalRowsScanned + (resultData.resultData?.length || 0),
+        totalQueryTime: prev.totalQueryTime + (resultData.executionTime || Math.round(endTime - startTime)),
+        queryCount: prev.queryCount + 1
+      }));
+      
+      eventSource.close();
+      eventSourceRef.current = null;
+      activeRequestIdRef.current = null;
+    });
+
+    eventSource.onerror = () => {
+      eventSource.close();
+      eventSourceRef.current = null;
+      activeRequestIdRef.current = null;
+      setIsLoading(false);
+      setMessages(prev => [
+        ...prev.filter(m => m.id !== loadingId), 
+        { id: "error-" + Date.now(), role: 'assistant', content: t.dashboard.errorProcessing, timestamp: new Date() }
+      ]);
+    };
+
+    // ✨ ASIL KRİTİK İSTEK KISMI ✨
+    try {
+      const response = await fetch(`${getApiEndpoint()}/api/v1/query`, {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          requestId: requestId,
+          rawPrompt: message,
+          needsRefinement: mode === 'smart',
+          language: language,
+          targetDbName: targetDb !== 'auto' || !activeRoleDef.canManageDba ? 'aidb_clinical' : currentDbName,
+          dbId: targetDb !== 'auto' || !activeRoleDef.canManageDba ? null : currentDbId,
+          hospitalRole: hospitalRole,
+          targetDb: targetDb,
+        }),
+      });
+
+      // Yetki hatası kontrolü (403 Forbidden)
+      if (response.status === 403) {
+        const errJson = await response.json();
+        eventSource.close();
+        activeRequestIdRef.current = null;
+        setIsLoading(false);
+        setMessages(prev => [
+            ...prev.filter(m => m.id !== loadingId),
+            { id: "auth-err-" + Date.now(), role: 'assistant', content: `❌ ${errJson.error || "Bu veritabanına erişim yetkiniz yok!"}`, timestamp: new Date() }
+        ]);
+        return;
+      }
+    } catch (error) {
+      eventSource.close();
+      activeRequestIdRef.current = null;
+      setIsLoading(false);
+    }
+  }
+
+  const handleLogoClick = useCallback(() => { setMessages([]); setSelectedQuery(''); }, [])
+
+  const handleSelectQuery = (item: QueryHistoryItem) => {
+    const isPending = item.answer.startsWith("[PENDING]");
+    const cleanAnswer = isPending ? item.answer.replace("[PENDING] ", "") : item.answer;
+
+    // ✨ YENİ: Sistem mesajlarını chat kutusuna ve input'a yansıtma ✨
+    const isSystemAction = item.userPrompt?.startsWith('[SYSTEM_') || 
+                           item.userPrompt?.includes('(System Archive)') || 
+                           item.userPrompt?.includes('(System Restore)');
+
+    if (!isSystemAction) {
+      const u: ChatMessage = { id: `user-${item.requestId}`, role: 'user', content: item.userPrompt, timestamp: new Date(item.createdAt) };
+      const a: ChatMessage = { id: `assistant-${item.requestId}`, role: 'assistant', content: cleanAnswer, sql: item.generatedSql, chart: item.chartData, timestamp: new Date(item.createdAt), isLoading: false };
+      setMessages([u, a]);
+      setSelectedQuery(item.userPrompt);
+    } else {
+      setSelectedQuery('');
+      setMessages([]);
+    }
+
+    if (isPending) {
+      setPendingApproval({
+        sql: item.generatedSql,
+        id: item.requestId, // DB'den geri dönen asıl requestId
+        answer: cleanAnswer
+      });
+    } else {
+      setPendingApproval(null);
+    }
+  };
+
+  const handleDatabaseConnect = useCallback((meta: DatabaseMetadata | null) => {
+    setMetrics(prev => ({ ...prev, dbConnected: meta !== null }));
+    if (meta) {
+      setActiveDatabase({
+        id: meta.id,
+        dbName: meta.dbName,
+        dbType: meta.dbType,
+        connectionUrl: meta.connectionUrl || undefined,
+      });
+      sessionStorage.setItem('aidb_active_db_name', meta.dbName);
+      if (meta.dbType) {
+        sessionStorage.setItem('aidb_active_db_type', meta.dbType);
+      } else {
+        sessionStorage.removeItem('aidb_active_db_type');
+      }
+      if (meta.id) {
+        sessionStorage.setItem('aidb_active_db', meta.id.toString());
+      } else {
+        sessionStorage.removeItem('aidb_active_db');
+      }
+      if (meta.connectionUrl) {
+        sessionStorage.setItem('aidb_active_db_url', meta.connectionUrl);
+      } else {
+        sessionStorage.removeItem('aidb_active_db_url');
+      }
+      if (meta.suggestions && meta.suggestions.length > 0) {
+        setDynamicSuggestions(meta.suggestions);
+        sessionStorage.setItem('aidb_active_db_suggestions', JSON.stringify(meta.suggestions));
+      } else {
+        setDynamicSuggestions([]);
+        sessionStorage.removeItem('aidb_active_db_suggestions');
+      }
+      setProfileRefreshKey((k) => k + 1);
+    } else {
+      setActiveDatabase(null);
+      setDynamicSuggestions([]);
+      sessionStorage.removeItem('aidb_active_db');
+      sessionStorage.removeItem('aidb_active_db_name');
+      sessionStorage.removeItem('aidb_active_db_type');
+      sessionStorage.removeItem('aidb_active_db_url');
+      sessionStorage.removeItem('aidb_active_db_suggestions');
+    }
+  }, []);
+
+  if (!isMounted || !isAuthenticated) return null;
+
+  return (
+    <div className="flex h-screen bg-background text-foreground overflow-hidden">
+      <Sidebar
+        queryHistory={queryHistory}
+        onSelectQuery={handleSelectQuery}
+        apiEndpoint={getApiEndpoint()}
+        onDatabaseConnect={handleDatabaseConnect}
+        isDbConnected={metrics.dbConnected}
+        onOpenAnalytics={() => setIsAnalyticsOpen(true)}
+        onOpenAdmin={() => setIsAdminOpen(true)} 
+        onOpenDev={() => setIsDevOpen(true)}
+        onOpenStorage={() => setIsStorageOpen(true)}
+        onLogoClick={handleLogoClick}
+        hospitalRole={hospitalRole}
+        onHospitalRoleChange={handleHospitalRoleChange}
+        targetDb={targetDb}
+      />
+
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+        {/* AIDB-H Üst Sistem / Departman Bağlam Değiştirici (Context Switcher) */}
+        <div className="shrink-0 border-b border-border/70 bg-background/95 backdrop-blur-md px-4 py-2.5 z-20">
+          <div className="max-w-5xl mx-auto flex flex-col gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/25">
+                  <Database className="w-3 h-3" />
+                  {language === 'tr' ? activeRoleDef.labelTr : activeRoleDef.labelEn}
+                </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                  <ShieldCheck className="w-3 h-3" />
+                  {language === 'tr' ? activeRoleDef.kvkkPolicyTr : activeRoleDef.kvkkPolicyEn}
+                </span>
+              </div>
+              <span className="text-[10px] font-medium text-muted-foreground hidden sm:inline">
+                {language === 'tr'
+                  ? 'Salt-Okunur SELECT Koruması • Aktif Bağlam: '
+                  : 'Read-Only SELECT Guard • Active Context: '}
+                <strong className="text-foreground">
+                  {DEPARTMENT_DBS.find((d) => d.id === targetDb)?.[language === 'tr' ? 'labelTr' : 'labelEn']}
+                </strong>
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 custom-scrollbar">
+              {DEPARTMENT_DBS.map((db) => {
+                const isAuthorized = db.id === 'auto' || activeRoleDef.allowedDbs.includes(db.id)
+                const isSelected = targetDb === db.id
+                return (
+                  <button
+                    key={db.id}
+                    type="button"
+                    disabled={!isAuthorized}
+                    onClick={() => isAuthorized && setTargetDb(db.id)}
+                    title={
+                      isAuthorized
+                        ? (language === 'tr' ? db.labelTr : db.labelEn)
+                        : (language === 'tr' ? `${activeRoleDef.labelTr} rolü bu sisteme erişemez` : `Access restricted for ${activeRoleDef.labelEn}`)
+                    }
+                    className={cn(
+                      'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-all border',
+                      isSelected
+                        ? 'bg-primary text-primary-foreground border-primary shadow-sm'
+                        : isAuthorized
+                          ? 'bg-secondary/40 text-foreground border-border/70 hover:bg-primary/10 hover:text-primary hover:border-primary/35'
+                          : 'bg-secondary/15 text-muted-foreground/50 border-border/40 cursor-not-allowed'
+                    )}
+                  >
+                    {!isAuthorized && <Lock className="w-3 h-3 shrink-0 opacity-70" />}
+                    <span>{language === 'tr' ? db.labelTr : db.labelEn}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto custom-scrollbar bg-dot-pattern">
+            <div className="max-w-4xl mx-auto p-6 space-y-6">
+              {messages.length === 0 && !isLoading ? (
+                <div className="flex flex-col items-center justify-center min-h-[62vh] text-center relative z-10 max-w-2xl mx-auto">
+                  <div className="relative w-24 h-24 mx-auto mb-5 animate-in fade-in zoom-in duration-700">
+                    <div className="absolute inset-0 bg-primary/20 blur-[40px] rounded-full pointer-events-none" />
+                    <Image src="/logo.png" alt="AIDB-H Logo" fill priority className="object-contain relative z-10" />
+                  </div>
+                  
+                  <h1 className="text-3xl font-bold tracking-tight mb-2 animate-in fade-in slide-in-from-bottom-3 duration-700">
+                    AIDB-H Clinical Intelligence
+                  </h1>
+                  
+                  <p className="text-muted-foreground text-sm mb-8 animate-in fade-in duration-1000 delay-200">
+                    {language === 'tr'
+                      ? `${activeRoleDef.labelTr} görünümü — ${DEPARTMENT_DBS.find((d) => d.id === targetDb)?.labelTr} için doğal dilde klinik veri sorgulayın.`
+                      : `${activeRoleDef.labelEn} view — Query clinical data in natural language for ${DEPARTMENT_DBS.find((d) => d.id === targetDb)?.labelEn}.`}
+                  </p>
+
+                  <div className="flex flex-wrap justify-center gap-2 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-400">
+                    {activeQuickPrompts.map((chip) => (
+                      <button 
+                        key={chip.labelTr}
+                        onClick={() => handleSubmit(language === 'tr' ? chip.promptTr : chip.promptEn)} 
+                        className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 border border-emerald-500/25 rounded-full text-xs font-semibold transition-all"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        {language === 'tr' ? chip.labelTr : chip.labelEn}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                messages.map(message => (
+                  <ChatMessageBubble 
+                    key={message.id} 
+                    message={message} 
+                    onGenerateChart={() => {
+                      setMessages(prev => prev.map(m => 
+                        m.id === message.id ? { ...m, showChart: !m.showChart } : m
+                      ))
+                    }}
+                    onRestoreAction={handleSubmit}
+                  />
+                ))
+              )}
+
+
+              {pendingApproval && (
+                <div className="bg-card w-full rounded-2xl p-6 relative overflow-hidden ring-1 ring-destructive/20 border-l-4 border-l-destructive shadow-lg mt-6 mb-8 animate-in slide-in-from-bottom-2">
+                  <div className="flex flex-col gap-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="text-base font-bold tracking-tight text-destructive">{language === 'tr' ? 'Değişiklikleri Onaylıyor musunuz?' : 'Do you approve the changes?'}</h3>
+                        <p className="text-xs text-muted-foreground mt-1">{language === 'tr' ? 'Gerekirse SQL kodunu aşağıdan düzenleyebilir ve ardından onaylayabilirsiniz.' : 'You can edit the SQL code below if needed, and then approve it.'}</p>
+                      </div>
+                      <div className="flex gap-3">
+                        <button onClick={() => handleConfirmAction('reject')} className="px-6 py-2.5 rounded-xl bg-secondary text-foreground font-black uppercase tracking-widest text-[10px] hover:bg-secondary/80 transition-all active:scale-95">
+                          {language === 'tr' ? 'İptal Et' : 'Cancel'}
+                        </button>
+                        <button onClick={() => handleConfirmAction('hold')} className="px-6 py-2.5 rounded-xl bg-indigo-500/20 text-indigo-400 font-black uppercase tracking-widest text-[10px] hover:bg-indigo-500/30 transition-all active:scale-95 border border-indigo-500/30">
+                          {language === 'tr' ? 'Beklet' : 'Hold'}
+                        </button>
+                        <button onClick={() => handleConfirmAction('confirm')} className="px-6 py-2.5 rounded-xl bg-destructive text-destructive-foreground font-black uppercase tracking-widest text-[10px] hover:bg-destructive/90 transition-all shadow-lg shadow-destructive/20 active:scale-95">
+                          {language === 'tr' ? 'Onayla ve Uygula' : 'Approve & Apply'}
+                        </button>
+                      </div>
+                    </div>
+                    
+                    {/* EDİTLENEBİLİR SQL ALANI */}
+                    <textarea
+                      className="w-full bg-secondary/40 p-4 rounded-xl border border-border font-mono text-[11px] text-emerald-400 opacity-90 resize-y min-h-[100px] outline-none focus:ring-1 focus:ring-emerald-500/50 transition-all"
+                      value={pendingApproval.sql}
+                      onChange={(e) => setPendingApproval({...pendingApproval, sql: e.target.value})}
+                      spellCheck={false}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div ref={messagesEndRef} />
+            </div>
+        </div>
+        
+        <ChatInput 
+          onSubmit={handleSubmit} 
+          onStop={handleStop}
+          isLoading={isLoading} 
+          mode={mode} 
+          onModeChange={setMode} 
+          initialValue={selectedQuery}
+          activeDbName={activeContextLabel}
+          topSlot={
+            activeRoleDef.canManageDba ? (
+              <ConnectionSwitcher
+                apiEndpoint={getApiEndpoint()}
+                activeDatabase={activeDatabase}
+                onSwitchSuccess={handleDatabaseConnect}
+                refreshTrigger={profileRefreshKey}
+                openDirection="up"
+              />
+            ) : undefined
+          }
+        />
+      </div>
+
+      <AnalyticsPanel 
+        isOpen={isAnalyticsOpen} 
+        onClose={() => setIsAnalyticsOpen(false)} 
+        queryHistory={queryHistory} 
+        totalQueries={analytics.queryCount || queryHistory.length} 
+        avgQueryTime={analytics.queryCount > 0 ? Math.round(analytics.totalQueryTime / analytics.queryCount) : 0}
+        totalRowsScanned={analytics.totalRowsScanned}
+      />
+
+      <AdminPanel 
+        isOpen={isAdminOpen} 
+        onClose={() => {
+          setIsAdminOpen(false);
+          setProfileRefreshKey((k) => k + 1);
+        }} 
+      />
+
+      <DevPanel
+        isOpen={isDevOpen}
+        onClose={() => setIsDevOpen(false)}
+        apiEndpoint={getApiEndpoint()}
+      />
+
+      <StoragePanel
+        isOpen={isStorageOpen}
+        onClose={() => setIsStorageOpen(false)}
+        apiEndpoint={getApiEndpoint()}
+        activeDbName={activeDatabase?.dbName || null}
+        activeDbId={activeDatabase?.id || null}
+        connectionUrl={activeDatabase?.connectionUrl || null}
+      />
+    </div>
+  )
+}

@@ -1,0 +1,1284 @@
+[
+  {
+    "icd10_code": "E11",
+    "snomed_code": "44054006",
+    "title_en": "Type 2 diabetes mellitus",
+    "title_tr": "Tip 2 diabetes mellitus (Şeker hastalığı)",
+    "category": "Endokrinoloji",
+    "synonyms": [
+      "diyabet",
+      "tip 2 diyabet",
+      "şeker hastalığı",
+      "seker hastaligi",
+      "diabetes",
+      "type 2 diabetes",
+      "t2dm",
+      "hiperglisemi"
+    ]
+  },
+  {
+    "icd10_code": "E10",
+    "snomed_code": "46635009",
+    "title_en": "Type 1 diabetes mellitus",
+    "title_tr": "Tip 1 diabetes mellitus",
+    "category": "Endokrinoloji",
+    "synonyms": [
+      "tip 1 diyabet",
+      "insüline bağımlı diyabet",
+      "type 1 diabetes",
+      "t1dm"
+    ]
+  },
+  {
+    "icd10_code": "E03",
+    "snomed_code": "40930008",
+    "title_en": "Other hypothyroidism",
+    "title_tr": "Hipotiroidizm",
+    "category": "Endokrinoloji",
+    "synonyms": [
+      "hipotiroidi",
+      "hipotiroidizm",
+      "tiroid yetmezliği",
+      "hypothyroidism",
+      "haşimato",
+      "hashimoto"
+    ]
+  },
+  {
+    "icd10_code": "E05",
+    "snomed_code": "34486009",
+    "title_en": "Thyrotoxicosis (Hyperthyroidism)",
+    "title_tr": "Hipertiroidizm (Zehirli guatr)",
+    "category": "Endokrinoloji",
+    "synonyms": [
+      "hipertiroidi",
+      "hipertiroidizm",
+      "zehirli guatr",
+      "graves",
+      "hyperthyroidism"
+    ]
+  },
+  {
+    "icd10_code": "E04",
+    "snomed_code": "3716002",
+    "title_en": "Other nontoxic goiter",
+    "title_tr": "Nontoksik guatr",
+    "category": "Endokrinoloji",
+    "synonyms": [
+      "guatr",
+      "tiroid nodülü",
+      "goiter",
+      "thyroid nodule"
+    ]
+  },
+  {
+    "icd10_code": "E66",
+    "snomed_code": "414916001",
+    "title_en": "Overweight and obesity",
+    "title_tr": "Obezite",
+    "category": "Endokrinoloji",
+    "synonyms": [
+      "obezite",
+      "aşırı kilo",
+      "morbid obezite",
+      "obesity"
+    ]
+  },
+  {
+    "icd10_code": "E78",
+    "snomed_code": "55822004",
+    "title_en": "Disorders of lipoprotein metabolism (Hyperlipidemia)",
+    "title_tr": "Hiperlipidemi (Yüksek kolesterol)",
+    "category": "Endokrinoloji",
+    "synonyms": [
+      "kolesterol",
+      "yüksek kolesterol",
+      "hiperlipidemi",
+      "dislipidemi",
+      "hyperlipidemia",
+      "high cholesterol"
+    ]
+  },
+  {
+    "icd10_code": "E55",
+    "snomed_code": "34713006",
+    "title_en": "Vitamin D deficiency",
+    "title_tr": "D vitamini eksikliği",
+    "category": "Endokrinoloji",
+    "synonyms": [
+      "d vitamini eksikliği",
+      "vitamin d deficiency",
+      "d vit eksikliği"
+    ]
+  },
+  {
+    "icd10_code": "E28",
+    "snomed_code": "69878008",
+    "title_en": "Polycystic ovarian syndrome",
+    "title_tr": "Polikistik over sendromu (PKOS)",
+    "category": "Endokrinoloji",
+    "synonyms": [
+      "pkos",
+      "pcos",
+      "polikistik over",
+      "polycystic ovary"
+    ]
+  },
+  {
+    "icd10_code": "E27",
+    "snomed_code": "363732003",
+    "title_en": "Adrenal insufficiency (Addison disease)",
+    "title_tr": "Adrenal yetmezlik (Addison)",
+    "category": "Endokrinoloji",
+    "synonyms": [
+      "addison",
+      "adrenal yetmezlik",
+      "böbrek üstü bezi yetmezliği",
+      "adrenal insufficiency"
+    ]
+  },
+  {
+    "icd10_code": "I10",
+    "snomed_code": "59621000",
+    "title_en": "Essential (primary) hypertension",
+    "title_tr": "Esansiyel (primer) hipertansiyon",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "hipertansiyon",
+      "yüksek tansiyon",
+      "yuksek tansiyon",
+      "hypertension",
+      "ht",
+      "high blood pressure"
+    ]
+  },
+  {
+    "icd10_code": "I21",
+    "snomed_code": "57054005",
+    "title_en": "Acute myocardial infarction",
+    "title_tr": "Akut miyokard enfarktüsü (Kalp krizi)",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "kalp krizi",
+      "miyokard enfarktüsü",
+      "ami",
+      "myocardial infarction",
+      "heart attack",
+      "stemi",
+      "nstemi"
+    ]
+  },
+  {
+    "icd10_code": "I20",
+    "snomed_code": "194828000",
+    "title_en": "Angina pectoris",
+    "title_tr": "Angina pektoris (Göğüs ağrısı)",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "angina",
+      "anjina",
+      "göğüs ağrısı",
+      "koroner ağrı",
+      "angina pectoris"
+    ]
+  },
+  {
+    "icd10_code": "I25",
+    "snomed_code": "53741008",
+    "title_en": "Chronic ischemic heart disease",
+    "title_tr": "Kronik iskemik kalp hastalığı (Koroner arter)",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "koroner arter hastalığı",
+      "kah",
+      "iskemik kalp",
+      "coronary artery disease",
+      "cad"
+    ]
+  },
+  {
+    "icd10_code": "I50",
+    "snomed_code": "84114007",
+    "title_en": "Heart failure",
+    "title_tr": "Kalp yetmezliği",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "kalp yetmezliği",
+      "kalp yetmezligi",
+      "konjestif kalp yetmezliği",
+      "heart failure",
+      "chf"
+    ]
+  },
+  {
+    "icd10_code": "I48",
+    "snomed_code": "49436004",
+    "title_en": "Atrial fibrillation and flutter",
+    "title_tr": "Atriyal fibrilasyon ve flutter",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "atriyal fibrilasyon",
+      "ritim bozukluğu",
+      "afib",
+      "atrial fibrillation",
+      "aritmi"
+    ]
+  },
+  {
+    "icd10_code": "I26",
+    "snomed_code": "59282003",
+    "title_en": "Pulmonary embolism",
+    "title_tr": "Pulmoner emboli (Akciğer pıhtısı)",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "pulmoner emboli",
+      "akciğer embolisi",
+      "pıhtı atması",
+      "pulmonary embolism"
+    ]
+  },
+  {
+    "icd10_code": "I80",
+    "snomed_code": "128053003",
+    "title_en": "Deep vein thrombosis (DVT)",
+    "title_tr": "Derin ven trombozu (DVT)",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "derin ven trombozu",
+      "dvt",
+      "bacak pıhtısı",
+      "deep vein thrombosis"
+    ]
+  },
+  {
+    "icd10_code": "I35",
+    "snomed_code": "60573004",
+    "title_en": "Nonrheumatic aortic valve stenosis",
+    "title_tr": "Aort darlığı (Aort stenozu)",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "aort darlığı",
+      "aort stenozu",
+      "aortic stenosis"
+    ]
+  },
+  {
+    "icd10_code": "I34",
+    "snomed_code": "48724000",
+    "title_en": "Mitral valve insufficiency",
+    "title_tr": "Mitral kapak yetmezliği",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "mitral yetmezlik",
+      "mitral kapak",
+      "mitral regurgitation"
+    ]
+  },
+  {
+    "icd10_code": "I40",
+    "snomed_code": "50920009",
+    "title_en": "Acute myocarditis",
+    "title_tr": "Akut miyokardit (Kalp kası iltihabı)",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "miyokardit",
+      "kalp kası iltihabı",
+      "myocarditis"
+    ]
+  },
+  {
+    "icd10_code": "I30",
+    "snomed_code": "3238004",
+    "title_en": "Acute pericarditis",
+    "title_tr": "Akut perikardit (Kalp zarı iltihabı)",
+    "category": "Kardiyoloji",
+    "synonyms": [
+      "perikardit",
+      "kalp zarı iltihabı",
+      "pericarditis"
+    ]
+  },
+  {
+    "icd10_code": "J18",
+    "snomed_code": "233604007",
+    "title_en": "Pneumonia, unspecified organism",
+    "title_tr": "Pnömoni (Zatürre)",
+    "category": "Göğüs Hastalıkları",
+    "synonyms": [
+      "pnömoni",
+      "pnomoni",
+      "zatürre",
+      "zaturre",
+      "akciğer enfeksiyonu",
+      "pneumonia"
+    ]
+  },
+  {
+    "icd10_code": "J44",
+    "snomed_code": "13645005",
+    "title_en": "Chronic obstructive pulmonary disease (COPD)",
+    "title_tr": "Kronik obstrüktif akciğer hastalığı (KOAH)",
+    "category": "Göğüs Hastalıkları",
+    "synonyms": [
+      "koah",
+      "copd",
+      "kronik obstrüktif akciğer",
+      "amfizem",
+      "kronik bronşit"
+    ]
+  },
+  {
+    "icd10_code": "J45",
+    "snomed_code": "195967001",
+    "title_en": "Asthma",
+    "title_tr": "Astım",
+    "category": "Göğüs Hastalıkları",
+    "synonyms": [
+      "astım",
+      "astim",
+      "bronşiyal astım",
+      "asthma"
+    ]
+  },
+  {
+    "icd10_code": "J20",
+    "snomed_code": "10509002",
+    "title_en": "Acute bronchitis",
+    "title_tr": "Akut bronşit",
+    "category": "Göğüs Hastalıkları",
+    "synonyms": [
+      "bronşit",
+      "akut bronşit",
+      "bronchitis"
+    ]
+  },
+  {
+    "icd10_code": "J06",
+    "snomed_code": "54150009",
+    "title_en": "Acute upper respiratory infection",
+    "title_tr": "Üst solunum yolu enfeksiyonu (ÜSYE)",
+    "category": "Göğüs Hastalıkları",
+    "synonyms": [
+      "üsye",
+      "soğuk algınlığı",
+      "üst solunum yolu enfeksiyonu",
+      "upper respiratory infection",
+      "uri"
+    ]
+  },
+  {
+    "icd10_code": "J10",
+    "snomed_code": "6142004",
+    "title_en": "Influenza (Seasonal flu)",
+    "title_tr": "İnfluenza (Grip)",
+    "category": "Göğüs Hastalıkları",
+    "synonyms": [
+      "grip",
+      "influenza",
+      "flu"
+    ]
+  },
+  {
+    "icd10_code": "U07",
+    "snomed_code": "840539006",
+    "title_en": "COVID-19",
+    "title_tr": "COVID-19 (Koronavirüs)",
+    "category": "Göğüs Hastalıkları",
+    "synonyms": [
+      "covid",
+      "covid-19",
+      "koronavirüs",
+      "coronavirus",
+      "sars-cov-2"
+    ]
+  },
+  {
+    "icd10_code": "J90",
+    "snomed_code": "60046008",
+    "title_en": "Pleural effusion",
+    "title_tr": "Plevral efüzyon (Akciğerde sıvı toplanması)",
+    "category": "Göğüs Hastalıkları",
+    "synonyms": [
+      "plevral efüzyon",
+      "akciğerde sıvı",
+      "pleural effusion"
+    ]
+  },
+  {
+    "icd10_code": "J93",
+    "snomed_code": "36118008",
+    "title_en": "Pneumothorax",
+    "title_tr": "Pnömotoraks (Akciğer sönmesi)",
+    "category": "Göğüs Hastalıkları",
+    "synonyms": [
+      "pnömotoraks",
+      "akciğer sönmesi",
+      "pneumothorax"
+    ]
+  },
+  {
+    "icd10_code": "G47",
+    "snomed_code": "73430006",
+    "title_en": "Sleep apnea",
+    "title_tr": "Uyku apnesi",
+    "category": "Göğüs Hastalıkları",
+    "synonyms": [
+      "uyku apnesi",
+      "horlama",
+      "sleep apnea",
+      "osas"
+    ]
+  },
+  {
+    "icd10_code": "I63",
+    "snomed_code": "422504002",
+    "title_en": "Cerebral infarction (Ischemic stroke)",
+    "title_tr": "Serebral enfarktüs (İskemik inme / Felç)",
+    "category": "Nöroloji",
+    "synonyms": [
+      "inme",
+      "felç",
+      "felc",
+      "iskemik inme",
+      "serebral enfarktüs",
+      "stroke",
+      "svo"
+    ]
+  },
+  {
+    "icd10_code": "I61",
+    "snomed_code": "274100004",
+    "title_en": "Intracerebral hemorrhage",
+    "title_tr": "Beyin kanaması (İntraserebral hemoraji)",
+    "category": "Nöroloji",
+    "synonyms": [
+      "beyin kanaması",
+      "hemorajik inme",
+      "intracerebral hemorrhage"
+    ]
+  },
+  {
+    "icd10_code": "G40",
+    "snomed_code": "84757009",
+    "title_en": "Epilepsy and recurrent seizures",
+    "title_tr": "Epilepsi (Sara)",
+    "category": "Nöroloji",
+    "synonyms": [
+      "epilepsi",
+      "sara",
+      "nöbet",
+      "epilepsy",
+      "seizure"
+    ]
+  },
+  {
+    "icd10_code": "G43",
+    "snomed_code": "37796009",
+    "title_en": "Migraine",
+    "title_tr": "Migren",
+    "category": "Nöroloji",
+    "synonyms": [
+      "migren",
+      "şiddetli baş ağrısı",
+      "migraine"
+    ]
+  },
+  {
+    "icd10_code": "G20",
+    "snomed_code": "49049000",
+    "title_en": "Parkinson disease",
+    "title_tr": "Parkinson hastalığı",
+    "category": "Nöroloji",
+    "synonyms": [
+      "parkinson",
+      "titreme hastalığı",
+      "parkinson disease"
+    ]
+  },
+  {
+    "icd10_code": "G30",
+    "snomed_code": "26929004",
+    "title_en": "Alzheimer disease",
+    "title_tr": "Alzheimer hastalığı (Demans)",
+    "category": "Nöroloji",
+    "synonyms": [
+      "alzheimer",
+      "demans",
+      "bunama",
+      "dementia"
+    ]
+  },
+  {
+    "icd10_code": "G35",
+    "snomed_code": "24700007",
+    "title_en": "Multiple sclerosis (MS)",
+    "title_tr": "Multipl skleroz (MS)",
+    "category": "Nöroloji",
+    "synonyms": [
+      "multipl skleroz",
+      "ms hastalığı",
+      "multiple sclerosis"
+    ]
+  },
+  {
+    "icd10_code": "G62",
+    "snomed_code": "42658009",
+    "title_en": "Polyneuropathy",
+    "title_tr": "Polinöropati (Sinir hasarı)",
+    "category": "Nöroloji",
+    "synonyms": [
+      "nöropati",
+      "polinöropati",
+      "diyabetik nöropati",
+      "polyneuropathy"
+    ]
+  },
+  {
+    "icd10_code": "G56",
+    "snomed_code": "57406009",
+    "title_en": "Carpal tunnel syndrome",
+    "title_tr": "Karpal tünel sendromu",
+    "category": "Nöroloji",
+    "synonyms": [
+      "karpal tünel",
+      "el bileği sinir sıkışması",
+      "carpal tunnel"
+    ]
+  },
+  {
+    "icd10_code": "G03",
+    "snomed_code": "7180009",
+    "title_en": "Meningitis",
+    "title_tr": "Menenjit (Beyin zarı iltihabı)",
+    "category": "Nöroloji",
+    "synonyms": [
+      "menenjit",
+      "beyin zarı iltihabı",
+      "meningitis"
+    ]
+  },
+  {
+    "icd10_code": "N18",
+    "snomed_code": "709044004",
+    "title_en": "Chronic kidney disease (CKD)",
+    "title_tr": "Kronik böbrek yetmezliği (KBY)",
+    "category": "Nefroloji",
+    "synonyms": [
+      "böbrek yetmezliği",
+      "bobrek yetmezligi",
+      "kronik böbrek hastalığı",
+      "kby",
+      "ckd",
+      "chronic kidney disease"
+    ]
+  },
+  {
+    "icd10_code": "N17",
+    "snomed_code": "14669001",
+    "title_en": "Acute kidney failure (AKI)",
+    "title_tr": "Akut böbrek hasarı (ABH)",
+    "category": "Nefroloji",
+    "synonyms": [
+      "akut böbrek yetmezliği",
+      "akut böbrek hasarı",
+      "aki",
+      "acute kidney injury"
+    ]
+  },
+  {
+    "icd10_code": "N20",
+    "snomed_code": "95570007",
+    "title_en": "Calculus of kidney (Nephrolithiasis)",
+    "title_tr": "Böbrek taşı (Nefrolitiazis)",
+    "category": "Üroloji",
+    "synonyms": [
+      "böbrek taşı",
+      "bobrek tasi",
+      "nefrolitiazis",
+      "kidney stone"
+    ]
+  },
+  {
+    "icd10_code": "N39",
+    "snomed_code": "68566005",
+    "title_en": "Urinary tract infection (UTI)",
+    "title_tr": "İdrar yolu enfeksiyonu (İYE)",
+    "category": "Üroloji",
+    "synonyms": [
+      "idrar yolu enfeksiyonu",
+      "iye",
+      "uti",
+      "sistit",
+      "urinary tract infection"
+    ]
+  },
+  {
+    "icd10_code": "N40",
+    "snomed_code": "266569009",
+    "title_en": "Benign prostatic hyperplasia (BPH)",
+    "title_tr": "Benign prostat hiperplazisi (Prostat büyümesi)",
+    "category": "Üroloji",
+    "synonyms": [
+      "prostat büyümesi",
+      "bph",
+      "benign prostat",
+      "prostatic hyperplasia"
+    ]
+  },
+  {
+    "icd10_code": "N10",
+    "snomed_code": "36689008",
+    "title_en": "Acute pyelonephritis",
+    "title_tr": "Akut piyelonefrit (Böbrek enfeksiyonu)",
+    "category": "Nefroloji",
+    "synonyms": [
+      "piyelonefrit",
+      "böbrek enfeksiyonu",
+      "pyelonephritis"
+    ]
+  },
+  {
+    "icd10_code": "N04",
+    "snomed_code": "52254009",
+    "title_en": "Nephrotic syndrome",
+    "title_tr": "Nefrotik sendrom",
+    "category": "Nefroloji",
+    "synonyms": [
+      "nefrotik sendrom",
+      "proteinüri",
+      "nephrotic syndrome"
+    ]
+  },
+  {
+    "icd10_code": "N13",
+    "snomed_code": "7163005",
+    "title_en": "Hydronephrosis",
+    "title_tr": "Hidronefroz (Böbrek genişlemesi)",
+    "category": "Üroloji",
+    "synonyms": [
+      "hidronefroz",
+      "hydronephrosis"
+    ]
+  },
+  {
+    "icd10_code": "K21",
+    "snomed_code": "235595009",
+    "title_en": "Gastro-esophageal reflux disease (GERD)",
+    "title_tr": "Gastroözofageal reflü hastalığı (GÖRH)",
+    "category": "Gastroenteroloji",
+    "synonyms": [
+      "reflü",
+      "reflu",
+      "görh",
+      "gerd",
+      "mide yanması"
+    ]
+  },
+  {
+    "icd10_code": "K29",
+    "snomed_code": "4556007",
+    "title_en": "Gastritis and duodenitis",
+    "title_tr": "Gastrit ve duodenit",
+    "category": "Gastroenteroloji",
+    "synonyms": [
+      "gastrit",
+      "mide iltihabı",
+      "gastritis"
+    ]
+  },
+  {
+    "icd10_code": "K25",
+    "snomed_code": "397825006",
+    "title_en": "Gastric ulcer",
+    "title_tr": "Mide ülseri (Peptik ülser)",
+    "category": "Gastroenteroloji",
+    "synonyms": [
+      "ülser",
+      "mide ülseri",
+      "peptik ülser",
+      "gastric ulcer",
+      "peptic ulcer"
+    ]
+  },
+  {
+    "icd10_code": "K80",
+    "snomed_code": "266474003",
+    "title_en": "Cholelithiasis (Gallstones)",
+    "title_tr": "Kolelitiazis (Safra kesesi taşı)",
+    "category": "Genel Cerrahi",
+    "synonyms": [
+      "safra taşı",
+      "safra kesesi taşı",
+      "kolelitiazis",
+      "gallstones"
+    ]
+  },
+  {
+    "icd10_code": "K81",
+    "snomed_code": "76581006",
+    "title_en": "Cholecystitis",
+    "title_tr": "Kolesistit (Safra kesesi iltihabı)",
+    "category": "Genel Cerrahi",
+    "synonyms": [
+      "kolesistit",
+      "safra kesesi iltihabı",
+      "cholecystitis"
+    ]
+  },
+  {
+    "icd10_code": "K35",
+    "snomed_code": "74400008",
+    "title_en": "Acute appendicitis",
+    "title_tr": "Akut apandisit",
+    "category": "Genel Cerrahi",
+    "synonyms": [
+      "apandisit",
+      "akut apandisit",
+      "appendicitis"
+    ]
+  },
+  {
+    "icd10_code": "K85",
+    "snomed_code": "197456007",
+    "title_en": "Acute pancreatitis",
+    "title_tr": "Akut pankreatit",
+    "category": "Gastroenteroloji",
+    "synonyms": [
+      "pankreatit",
+      "pankreas iltihabı",
+      "pancreatitis"
+    ]
+  },
+  {
+    "icd10_code": "K74",
+    "snomed_code": "19943007",
+    "title_en": "Fibrosis and cirrhosis of liver",
+    "title_tr": "Karaciğer sirozu",
+    "category": "Gastroenteroloji",
+    "synonyms": [
+      "siroz",
+      "karaciğer sirozu",
+      "cirrhosis"
+    ]
+  },
+  {
+    "icd10_code": "K76",
+    "snomed_code": "197321007",
+    "title_en": "Non-alcoholic fatty liver disease (NAFLD)",
+    "title_tr": "Karaciğer yağlanması (Hepatosteatoz)",
+    "category": "Gastroenteroloji",
+    "synonyms": [
+      "karaciğer yağlanması",
+      "hepatosteatoz",
+      "fatty liver",
+      "nafld"
+    ]
+  },
+  {
+    "icd10_code": "K50",
+    "snomed_code": "34000006",
+    "title_en": "Crohn disease",
+    "title_tr": "Crohn hastalığı",
+    "category": "Gastroenteroloji",
+    "synonyms": [
+      "crohn",
+      "inflamatuar bağırsak",
+      "crohn disease"
+    ]
+  },
+  {
+    "icd10_code": "D50",
+    "snomed_code": "87522002",
+    "title_en": "Iron deficiency anemia",
+    "title_tr": "Demir eksikliği anemisi",
+    "category": "Hematoloji",
+    "synonyms": [
+      "anemi",
+      "kansızlık",
+      "demir eksikliği",
+      "iron deficiency anemia",
+      "anemia"
+    ]
+  },
+  {
+    "icd10_code": "D51",
+    "snomed_code": "234347009",
+    "title_en": "Vitamin B12 deficiency anemia",
+    "title_tr": "B12 vitamini eksikliği anemisi",
+    "category": "Hematoloji",
+    "synonyms": [
+      "b12 eksikliği",
+      "megaloblastik anemi",
+      "b12 deficiency"
+    ]
+  },
+  {
+    "icd10_code": "D56",
+    "snomed_code": "40108008",
+    "title_en": "Thalassemia",
+    "title_tr": "Talasemi (Akdeniz anemisi)",
+    "category": "Hematoloji",
+    "synonyms": [
+      "talasemi",
+      "akdeniz anemisi",
+      "thalassemia"
+    ]
+  },
+  {
+    "icd10_code": "C34",
+    "snomed_code": "254637007",
+    "title_en": "Malignant neoplasm of bronchus and lung",
+    "title_tr": "Akciğer kanseri",
+    "category": "Onkoloji",
+    "synonyms": [
+      "akciğer kanseri",
+      "lung cancer",
+      "akciğer tümörü"
+    ]
+  },
+  {
+    "icd10_code": "C50",
+    "snomed_code": "254837009",
+    "title_en": "Malignant neoplasm of breast",
+    "title_tr": "Meme kanseri",
+    "category": "Onkoloji",
+    "synonyms": [
+      "meme kanseri",
+      "breast cancer",
+      "meme tümörü"
+    ]
+  },
+  {
+    "icd10_code": "C18",
+    "snomed_code": "363406005",
+    "title_en": "Malignant neoplasm of colon",
+    "title_tr": "Kolon kanseri (Kalın bağırsak kanseri)",
+    "category": "Onkoloji",
+    "synonyms": [
+      "kolon kanseri",
+      "bağırsak kanseri",
+      "colon cancer",
+      "kolorektal kanser"
+    ]
+  },
+  {
+    "icd10_code": "C61",
+    "snomed_code": "399068003",
+    "title_en": "Malignant neoplasm of prostate",
+    "title_tr": "Prostat kanseri",
+    "category": "Onkoloji",
+    "synonyms": [
+      "prostat kanseri",
+      "prostate cancer"
+    ]
+  },
+  {
+    "icd10_code": "C91",
+    "snomed_code": "91857003",
+    "title_en": "Lymphoid leukemia",
+    "title_tr": "Lösemi (Kan kanseri)",
+    "category": "Hematoloji",
+    "synonyms": [
+      "lösemi",
+      "kan kanseri",
+      "leukemia"
+    ]
+  },
+  {
+    "icd10_code": "C85",
+    "snomed_code": "118600007",
+    "title_en": "Non-Hodgkin lymphoma",
+    "title_tr": "Lenfoma (Lenf kanseri)",
+    "category": "Hematoloji",
+    "synonyms": [
+      "lenfoma",
+      "lenf kanseri",
+      "lymphoma"
+    ]
+  },
+  {
+    "icd10_code": "D69",
+    "snomed_code": "302215000",
+    "title_en": "Thrombocytopenia",
+    "title_tr": "Trombositopeni (Düşük trombosit)",
+    "category": "Hematoloji",
+    "synonyms": [
+      "trombositopeni",
+      "düşük trombosit",
+      "thrombocytopenia"
+    ]
+  },
+  {
+    "icd10_code": "M17",
+    "snomed_code": "239873007",
+    "title_en": "Osteoarthritis of knee",
+    "title_tr": "Diz osteoartriti (Diz kireçlenmesi)",
+    "category": "Ortopedi",
+    "synonyms": [
+      "kireçlenme",
+      "diz kireçlenmesi",
+      "osteoartrit",
+      "gonartroz",
+      "osteoarthritis"
+    ]
+  },
+  {
+    "icd10_code": "M51",
+    "snomed_code": "73589001",
+    "title_en": "Lumbar intervertebral disc disorder",
+    "title_tr": "Bel fıtığı (Lomber disk hernisi)",
+    "category": "Ortopedi",
+    "synonyms": [
+      "bel fıtığı",
+      "lomber disk hernisi",
+      "disc herniation",
+      "herniated disc"
+    ]
+  },
+  {
+    "icd10_code": "M81",
+    "snomed_code": "64859006",
+    "title_en": "Osteoporosis without fracture",
+    "title_tr": "Osteoporoz (Kemik erimesi)",
+    "category": "Ortopedi",
+    "synonyms": [
+      "osteoporoz",
+      "kemik erimesi",
+      "osteoporosis"
+    ]
+  },
+  {
+    "icd10_code": "M05",
+    "snomed_code": "69896004",
+    "title_en": "Rheumatoid arthritis",
+    "title_tr": "Romatoid artrit (İltihaplı eklem romatizması)",
+    "category": "Romatoloji",
+    "synonyms": [
+      "romatoid artrit",
+      "eklem romatizması",
+      "rheumatoid arthritis"
+    ]
+  },
+  {
+    "icd10_code": "M45",
+    "snomed_code": "9631008",
+    "title_en": "Ankylosing spondylitis",
+    "title_tr": "Ankilozan spondilit",
+    "category": "Romatoloji",
+    "synonyms": [
+      "ankilozan spondilit",
+      "ankylosing spondylitis"
+    ]
+  },
+  {
+    "icd10_code": "M10",
+    "snomed_code": "90560007",
+    "title_en": "Gout",
+    "title_tr": "Gut hastalığı",
+    "category": "Romatoloji",
+    "synonyms": [
+      "gut",
+      "gut hastalığı",
+      "ürik asit yüksekliği",
+      "gout"
+    ]
+  },
+  {
+    "icd10_code": "M32",
+    "snomed_code": "55464009",
+    "title_en": "Systemic lupus erythematosus (SLE)",
+    "title_tr": "Sistemik lupus eritematozus (SLE)",
+    "category": "Romatoloji",
+    "synonyms": [
+      "lupus",
+      "sle",
+      "systemic lupus"
+    ]
+  },
+  {
+    "icd10_code": "S72",
+    "snomed_code": "71620000",
+    "title_en": "Fracture of femur",
+    "title_tr": "Femur kırığı (Kalça kırığı)",
+    "category": "Ortopedi",
+    "synonyms": [
+      "kalça kırığı",
+      "femur kırığı",
+      "hip fracture",
+      "femur fracture"
+    ]
+  },
+  {
+    "icd10_code": "A41",
+    "snomed_code": "91302008",
+    "title_en": "Other sepsis",
+    "title_tr": "Sepsis (Kan zehirlenmesi)",
+    "category": "Yoğun Bakım",
+    "synonyms": [
+      "sepsis",
+      "septik şok",
+      "kan zehirlenmesi",
+      "septic shock"
+    ]
+  },
+  {
+    "icd10_code": "A15",
+    "snomed_code": "56717001",
+    "title_en": "Respiratory tuberculosis",
+    "title_tr": "Tüberküloz (Verem)",
+    "category": "Enfeksiyon",
+    "synonyms": [
+      "tüberküloz",
+      "verem",
+      "tuberculosis",
+      "tbc"
+    ]
+  },
+  {
+    "icd10_code": "B18",
+    "snomed_code": "61977001",
+    "title_en": "Chronic viral hepatitis B",
+    "title_tr": "Kronik Hepatit B",
+    "category": "Enfeksiyon",
+    "synonyms": [
+      "hepatit b",
+      "hbv",
+      "hepatitis b"
+    ]
+  },
+  {
+    "icd10_code": "B17",
+    "snomed_code": "50711007",
+    "title_en": "Acute hepatitis C",
+    "title_tr": "Hepatit C",
+    "category": "Enfeksiyon",
+    "synonyms": [
+      "hepatit c",
+      "hcv",
+      "hepatitis c"
+    ]
+  },
+  {
+    "icd10_code": "A09",
+    "snomed_code": "25374005",
+    "title_en": "Infectious gastroenteritis",
+    "title_tr": "Akut gastroenterit (İshal)",
+    "category": "Enfeksiyon",
+    "synonyms": [
+      "gastroenterit",
+      "ishal",
+      "mide üşütmesi",
+      "gastroenteritis"
+    ]
+  },
+  {
+    "icd10_code": "L03",
+    "snomed_code": "128045006",
+    "title_en": "Cellulitis",
+    "title_tr": "Selülit (Yumuşak doku enfeksiyonu)",
+    "category": "Enfeksiyon",
+    "synonyms": [
+      "selülit enfeksiyonu",
+      "yumuşak doku enfeksiyonu",
+      "cellulitis"
+    ]
+  },
+  {
+    "icd10_code": "B02",
+    "snomed_code": "4740000",
+    "title_en": "Herpes zoster (Shingles)",
+    "title_tr": "Zona (Herpes zoster)",
+    "category": "Enfeksiyon",
+    "synonyms": [
+      "zona",
+      "herpes zoster",
+      "shingles"
+    ]
+  },
+  {
+    "icd10_code": "T78",
+    "snomed_code": "39579001",
+    "title_en": "Anaphylactic shock",
+    "title_tr": "Anafilaksi (Alerjik şok)",
+    "category": "Acil Tıp",
+    "synonyms": [
+      "anafilaksi",
+      "alerjik şok",
+      "anaphylaxis"
+    ]
+  },
+  {
+    "icd10_code": "F32",
+    "snomed_code": "35489007",
+    "title_en": "Depressive episode",
+    "title_tr": "Depresif nöbet (Depresyon)",
+    "category": "Psikiyatri",
+    "synonyms": [
+      "depresyon",
+      "depresif nöbet",
+      "major depresyon",
+      "depression"
+    ]
+  },
+  {
+    "icd10_code": "F41",
+    "snomed_code": "197480006",
+    "title_en": "Other anxiety disorders",
+    "title_tr": "Anksiyete bozukluğu (Panik atak)",
+    "category": "Psikiyatri",
+    "synonyms": [
+      "anksiyete",
+      "kaygı bozukluğu",
+      "panik atak",
+      "anxiety",
+      "panic disorder"
+    ]
+  },
+  {
+    "icd10_code": "F31",
+    "snomed_code": "13746004",
+    "title_en": "Bipolar affective disorder",
+    "title_tr": "Bipolar bozukluk",
+    "category": "Psikiyatri",
+    "synonyms": [
+      "bipolar",
+      "manik depresif",
+      "bipolar disorder"
+    ]
+  },
+  {
+    "icd10_code": "F20",
+    "snomed_code": "58214004",
+    "title_en": "Schizophrenia",
+    "title_tr": "Şizofreni",
+    "category": "Psikiyatri",
+    "synonyms": [
+      "şizofreni",
+      "sizofreni",
+      "schizophrenia"
+    ]
+  },
+  {
+    "icd10_code": "L20",
+    "snomed_code": "24079001",
+    "title_en": "Atopic dermatitis (Eczema)",
+    "title_tr": "Atopik dermatit (Egzama)",
+    "category": "Dermatoloji",
+    "synonyms": [
+      "egzama",
+      "atopik dermatit",
+      "eczema",
+      "atopic dermatitis"
+    ]
+  },
+  {
+    "icd10_code": "L40",
+    "snomed_code": "9014002",
+    "title_en": "Psoriasis",
+    "title_tr": "Psoriazis (Sedef hastalığı)",
+    "category": "Dermatoloji",
+    "synonyms": [
+      "sedef",
+      "sedef hastalığı",
+      "psoriazis",
+      "psoriasis"
+    ]
+  },
+  {
+    "icd10_code": "L50",
+    "snomed_code": "126485001",
+    "title_en": "Urticaria (Hives)",
+    "title_tr": "Ürtiker (Kurdeşen)",
+    "category": "Dermatoloji",
+    "synonyms": [
+      "ürtiker",
+      "kurdeşen",
+      "urticaria",
+      "hives"
+    ]
+  },
+  {
+    "icd10_code": "H25",
+    "snomed_code": "193570009",
+    "title_en": "Age-related cataract",
+    "title_tr": "Katarakt",
+    "category": "Göz Hastalıkları",
+    "synonyms": [
+      "katarakt",
+      "cataract"
+    ]
+  },
+  {
+    "icd10_code": "H40",
+    "snomed_code": "23986001",
+    "title_en": "Glaucoma",
+    "title_tr": "Glokom (Göz tansiyonu)",
+    "category": "Göz Hastalıkları",
+    "synonyms": [
+      "glokom",
+      "göz tansiyonu",
+      "glaucoma"
+    ]
+  },
+  {
+    "icd10_code": "H66",
+    "snomed_code": "194281003",
+    "title_en": "Otitis media",
+    "title_tr": "Orta kulak iltihabı (Otit)",
+    "category": "KBB",
+    "synonyms": [
+      "orta kulak iltihabı",
+      "kulak enfeksiyonu",
+      "otit",
+      "otitis media"
+    ]
+  },
+  {
+    "icd10_code": "J32",
+    "snomed_code": "40055000",
+    "title_en": "Chronic sinusitis",
+    "title_tr": "Kronik sinüzit",
+    "category": "KBB",
+    "synonyms": [
+      "sinüzit",
+      "kronik sinüzit",
+      "sinusitis"
+    ]
+  },
+  {
+    "icd10_code": "J03",
+    "snomed_code": "90176007",
+    "title_en": "Acute tonsillitis",
+    "title_tr": "Akut tonsillit (Bademcik iltihabı)",
+    "category": "KBB",
+    "synonyms": [
+      "tonsillit",
+      "bademcik iltihabı",
+      "tonsillitis"
+    ]
+  },
+  {
+    "icd10_code": "O14",
+    "snomed_code": "398254007",
+    "title_en": "Pre-eclampsia",
+    "title_tr": "Preeklampsi (Gebelik zehirlenmesi)",
+    "category": "Kadın Doğum",
+    "synonyms": [
+      "preeklampsi",
+      "gebelik zehirlenmesi",
+      "preeclampsia"
+    ]
+  },
+  {
+    "icd10_code": "O24",
+    "snomed_code": "11687002",
+    "title_en": "Gestational diabetes mellitus",
+    "title_tr": "Gestasyonel diyabet (Gebelik şekeri)",
+    "category": "Kadın Doğum",
+    "synonyms": [
+      "gebelik şekeri",
+      "gestasyonel diyabet",
+      "gestational diabetes"
+    ]
+  }
+]

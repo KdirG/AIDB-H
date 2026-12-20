@@ -1,0 +1,21 @@
+query_id,complexity,prompt,expected_icd10,retrieved_icd10,baseline_hit,single_rag_hit,aidb_h_hit,aidb_h_latency_ms,gold_row_count
+Q01,Simple,Tip 2 diyabet tanısı alan hasta sayısını getir,E11,E11,0,0,1,5.88,1
+Q02,Join,Yüksek tansiyon hastalarının ortalama hastane maliyeti nedir,I10,I10,0,0,1,5.23,1
+Q03,Multi-Join,Kalp krizi geçiren hastaların ortalama Troponin I değeri nedir,I21,I21,0,0,1,8.7,1
+Q04,Aggregation,Zatürre tanısıyla yatırılan hastalara en sık yazılan ilaçları listele,J18,J18,0,0,1,14.8,6
+Q05,Join,KOAH tanılı hastaların cinsiyet dağılımını getir,J44,J44,0,0,1,6.85,2
+Q06,Multi-Join,Kronik böbrek yetmezliği olan hastaların ortalama kreatinin seviyesi,N18,N18,0,0,1,7.2,1
+Q07,Simple,Kalp yetmezliği nedeniyle kaç kez yatış yapılmıştır,I50,I50,0,1,1,5.69,1
+Q08,Multi-Join,Demir eksikliği anemisi olan hastaların ortalama hemoglobin değeri,D50,D50,0,1,1,7.58,1
+Q09,Join,Sepsis tanısıyla yoğun bakıma alınan hasta sayısı kaçtır,A41,A41,0,0,1,6.61,1
+Q10,Aggregation,Astım tanısı alan hastaların şehirlere göre dağılımı,J45,J45,0,1,1,6.78,10
+Q11,Simple,İskemik inme geçiren hastaların toplam yatış sayısı,I63,I63,0,0,1,4.77,1
+Q12,Join,Epilepsi tanısı alan hastaları listele,G40,G40,0,0,1,6.56,36
+Q13,Join,Safra taşı nedeniyle yatırılan hastaların ortalama maliyeti,K80,K80,0,0,1,6.83,1
+Q14,Simple,Hipotiroidi tanılı hasta sayısı kaçtır,E03,E03,0,0,1,6.65,1
+Q15,Simple,Akciğer kanseri tanısı alan hastaların sayısı,C34,C34,0,1,1,5.43,1
+Q16,Join,Romatoid artrit hastalarının yatış kayıtları,M05,M05,0,0,1,7.56,46
+Q17,Aggregation,Böbrek taşı tanısıyla gelen hastaların şehirlere göre sayısı,N20,N20,0,0,1,6.41,10
+Q18,Simple,Depresyon tanısı alan hastaların sayısı,F32,F32,0,0,1,6.53,1
+Q19,Join,Pulmoner emboli hastalarının taburcu durumları,I26,I26,0,0,1,6.2,3
+Q20,Simple,Gebelik şekeri tanısı alan hastalar,O24,O24,0,0,1,4.94,1
